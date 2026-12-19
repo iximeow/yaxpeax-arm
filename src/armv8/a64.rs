@@ -10724,7 +10724,6 @@ impl Decoder<ARMv8> for InstDecoder {
                                 0b010 |
                                 0b011 => {
                                     inst.opcode = Opcode::MSR;
-                                    let Rt = word & 0b1111;
                                     let systemreg = (word >> 5) & 0b1_111_1111_1111_111;
                                     inst.operands = [
                                         Operand::SystemReg(systemreg as u16),
